@@ -13,3 +13,7 @@ def add_new(website,username,password):
     new_id={"Website":website,"Username":username,"Password":password}
     js.append(new_id)
     save(js)
+def list_all():
+    js=load_file()
+    for users in js:
+        print(f'Website: {users["Website"]} \nUsername : {users["Username"]} \nPassword : {users["Password"]}')
