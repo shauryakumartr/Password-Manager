@@ -16,12 +16,12 @@ def add_new(website,username,password):
 def list_all():
     js=load_file()
     for users in js:
-        print(f'Website: {users["Website"]} \nUsername : {users["Username"]} \nPassword : {users["Password"]}')
+        print(f'Website: {users["Website"]} \nUsername : {users["Username"]} \nPassword : {users["Password"]}\n\n')
 def list_user(website):
     js=load_file()
     for users in js:
         if users["Website"]==website:
-            print(f'Website: {users["Website"]} \nUsername : {users["Username"]} \nPassword : {users["Password"]}')
+            print(f'Website: {users["Website"]} \nUsername : {users["Username"]} \nPassword : {users["Password"]}\n\n')
 def delete_user(website):
     js=load_file()
     new_js=list()
@@ -29,5 +29,23 @@ def delete_user(website):
         if users["Website"]!=website:
             new_js.append(users)
     save(new_js)
+if __name__=="__main__":
+    if sys.argv[1]=="add":
+        if len(sys.argv)<5:
+            print("Missing arguments")
+        add_new(sys.argv[2],sys.argv[3],sys.argv[4])
+    elif sys.argv[1]=="delete":
+        if len(sys.argv)<3:
+            print("Website name required")
+        delete_user(sys.argv[2])
+    elif sys.argv[1]=="list_all":
+        list_all()
+    elif sys.argv[1]=="show":
+        if len(sys.argv)<3:
+            print("Website name required")
+        list_user(sys.argv[2])
+    else:
+        print("Invalid argument")
+
 
         
