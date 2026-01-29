@@ -22,5 +22,12 @@ def list_user(website):
     for users in js:
         if users["Website"]==website:
             print(f'Website: {users["Website"]} \nUsername : {users["Username"]} \nPassword : {users["Password"]}')
+def delete_user(website):
+    js=load_file()
+    new_js=list()
+    for users in js:
+        if users["Website"]!=website:
+            new_js.append(users)
+    save(new_js)
 
         
