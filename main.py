@@ -17,3 +17,10 @@ def list_all():
     js=load_file()
     for users in js:
         print(f'Website: {users["Website"]} \nUsername : {users["Username"]} \nPassword : {users["Password"]}')
+def list_user(website):
+    js=load_file()
+    for users in js:
+        if users["Website"]==website:
+            print(f'Website: {users["Website"]} \nUsername : {users["Username"]} \nPassword : {users["Password"]}')
+
+        
